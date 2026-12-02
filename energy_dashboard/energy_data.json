@@ -1,5 +1,55 @@
 [
   {
+    "updated_at": "02/12/2026 07:31",
+    "devices": [
+      {
+        "file": "ACB 2500A.xlsx",
+        "device": "Điện Tổng (ACB 2500A)",
+        "period_from": "11/22/2026 12:15:00 AM",
+        "period_to": "11/29/2026 12:00:00 AM",
+        "start_kwh": 2554600.5,
+        "end_kwh": 2566731.0,
+        "consumed_kwh": 12130.5
+      },
+      {
+        "file": "DB AC.xlsx",
+        "device": "Hệ Thống Máy Nén Khí (DB-AC)",
+        "period_from": "11/22/2026 12:15:00 AM",
+        "period_to": "11/29/2026 12:00:00 AM",
+        "start_kwh": 588221.174,
+        "end_kwh": 590995.908,
+        "consumed_kwh": 2774.73
+      },
+      {
+        "file": "Mixer + Hammer 310.xlsx",
+        "device": "Máy Nghiền (HM-310A)",
+        "period_from": "11/22/2026 12:15:00 AM",
+        "period_to": "11/29/2026 12:00:00 AM",
+        "start_kwh": 329906.061,
+        "end_kwh": 332131.961,
+        "consumed_kwh": 2225.9
+      },
+      {
+        "file": "Mixer + Hammer 310.xlsx",
+        "device": "Máy Trộn 1 (MIXER-525A)",
+        "period_from": "11/22/2026 12:15:00 AM",
+        "period_to": "11/29/2026 12:00:00 AM",
+        "start_kwh": 42493.132,
+        "end_kwh": 42749.858,
+        "consumed_kwh": 256.73
+      },
+      {
+        "file": "Mixer + Hammer 310.xlsx",
+        "device": "Máy Trộn 2 (MIXER-525B)",
+        "period_from": "11/22/2026 12:15:00 AM",
+        "period_to": "11/29/2026 12:00:00 AM",
+        "start_kwh": 33106.413,
+        "end_kwh": 33323.371,
+        "consumed_kwh": 216.96
+      }
+    ]
+  },
+  {
     "updated_at": "02/12/2026 07:29",
     "devices": [
       {
