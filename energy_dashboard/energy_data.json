@@ -1,5 +1,28 @@
 [
   {
+    "updated_at": "02/12/2026 07:29",
+    "devices": [
+      {
+        "file": "ACB 2500A.xlsx",
+        "device": "Điện Tổng (ACB 2500A)",
+        "period_from": "11/22/2026 12:15:00 AM",
+        "period_to": "11/29/2026 12:00:00 AM",
+        "start_kwh": 2554600.5,
+        "end_kwh": 2566731.0,
+        "consumed_kwh": 12130.5
+      },
+      {
+        "file": "DB AC.xlsx",
+        "device": "Hệ Thống Máy Nén Khí (DB-AC)",
+        "period_from": "11/22/2026 12:15:00 AM",
+        "period_to": "11/29/2026 12:00:00 AM",
+        "start_kwh": 588221.174,
+        "end_kwh": 590995.908,
+        "consumed_kwh": 2774.73
+      }
+    ]
+  },
+  {
     "updated_at": "02/12/2026 07:26",
     "devices": [
       {
