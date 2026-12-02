@@ -1,5 +1,20 @@
 [
   {
+    "updated_at": "02/12/2026 07:26",
+    "devices": [
+      {
+        "file": "ACB 2500A.xlsx",
+        "device": "Điện Tổng (ACB 2500A)",
+        "raw_code": "MSB.MSB_Q1-2500A",
+        "period_from": "11/22/2026 12:15:00 AM",
+        "period_to": "ID: d2cc7c7b-0952-48db-81a4-e75f639d81e7",
+        "start_kwh": 2554600.5,
+        "end_kwh": 2566731.0,
+        "consumed_kwh": 12130.5
+      }
+    ]
+  },
+  {
     "updated_at": "02/12/2026 07:24",
     "devices": []
   }
