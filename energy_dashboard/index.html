@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Điện Năng Hàng Tuần - Provimi</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 1050px; margin: auto; }
+        .header { background: #006837; color: white; padding: 22px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,104,55,0.15); }
+        .header h1 { margin: 0 0 8px 0; font-size: 22px; }
+        .header p { margin: 0; opacity: 0.9; font-size: 14px; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .card { background: white; padding: 18px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-top: 4px solid #006837; }
+        .card h3 { margin: 0 0 10px 0; font-size: 14px; color: #555; min-height: 36px; }
+        .card .kwh { font-size: 24px; font-weight: bold; color: #006837; }
+        .card .sub { font-size: 12px; color: #888; margin-top: 8px; }
+        .box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 20px; }
+        .box h3 { margin-top: 0; color: #006837; font-size: 16px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th, td { padding: 12px 10px; border-bottom: 1px solid #eee; text-align: right; }
+        th:first-child, td:first-child { text-align: left; }
+        th { background: #f8f9fa; color: #444; font-weight: 600; }
+        .btn-csv { display: inline-block; background: #006837; color: white; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; float: right; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <a href="weekly_energy_summary.csv" class="btn-csv">⬇ Tải file Excel (CSV)</a>
+        <h1>📊 BÁO CÁO SẢN LƯỢNG ĐIỆN HÀNG TUẦN</h1>
+        <p id="period-info">Đang tải dữ liệu...</p>
+    </div>
+
+    <div class="cards" id="cards-container"></div>
+
+    <div class="box">
+        <h3>Biểu đồ tiêu thụ điện các cụm thiết bị (kWh)</h3>
+        <canvas id="energyChart" height="95"></canvas>
+    </div>
+
+    <div class="box">
+        <h3>Chi tiết chỉ số công tơ tuần gần nhất</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Thiết bị / Khu vực</th>
+                    <th>Chỉ số đầu kỳ (kWh)</th>
+                    <th>Chỉ số cuối kỳ (kWh)</th>
+                    <th>Tiêu thụ tuần (kWh)</th>
+                </tr>
+            </thead>
+            <tbody id="detail-table"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    fetch('energy_data.json?t=' + new Date().getTime())
+        .then(res => res.json())
+        .then(data => {
+            if (!data || data.length === 0) return;
+            const latest = data[0];
+            const firstDev = latest.devices[0];
+
+            document.getElementById('period-info').innerText =
+                `Kỳ đo: ${firstDev.period_from} ➔ ${firstDev.period_to}  |  Cập nhật: ${latest.updated_at}`;
+
+            const cardsDiv = document.getElementById('cards-container');
+            const tbody = document.getElementById('detail-table');
+            const labels = [];
+            const values = [];
+
+            latest.devices.forEach(item => {
+                cardsDiv.innerHTML += `
+                    <div class="card">
+                        <h3>${item.device}</h3>
+                        <div class="kwh">${item.consumed_kwh.toLocaleString('en-US', {minimumFractionDigits: 2})} kWh</div>
+                        <div class="sub">Chỉ số cuối: ${item.end_kwh.toLocaleString('en-US')}</div>
+                    </div>
+                `;
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${item.device}</strong></td>
+                        <td>${item.start_kwh.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                        <td>${item.end_kwh.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                        <td style="color:#006837; font-weight:bold;">${item.consumed_kwh.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                    </tr>
+                `;
+
+                labels.push(item.device);
+                values.push(item.consumed_kwh);
+            });
+
+            new Chart(document.getElementById('energyChart'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Tiêu thụ tuần (kWh)',
+                        data: values,
+                        backgroundColor: ['#006837', '#198754', '#20c997', '#0dcaf0', '#6f42c1'],
+                        borderRadius: 6
+                    }]
+                },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+        });
+</script>
+</body>
+</html>
