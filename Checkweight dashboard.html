@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Giám Sát Cân Kiểm Tra - Phòng Điều Khiển</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 20px; }
+    .header { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 16px 24px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    .header h1 { margin: 0; font-size: 26px; color: #0f172a; }
+    .status { font-size: 16px; font-weight: bold; color: #0369a1; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .line-title { font-size: 28px; font-weight: bold; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; }
+    .big-weight { font-size: 56px; font-weight: bold; color: #15803d; background: #f8fafc; padding: 16px; border-radius: 8px; text-align: center; border: 1px solid #cbd5e1; margin-bottom: 16px; }
+    .stat-box { background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 22px; font-weight: bold; line-height: 1.8; }
+    .row { display: flex; justify-content: space-between; }
+    .c20 { color: #0369a1; } .c25 { color: #15803d; } .ctot { color: #b45309; border-top: 2px solid #cbd5e1; margin-top: 8px; padding-top: 8px; font-size: 25px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 18px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 12px; text-align: left; }
+    th { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>GIÁM SÁT CÂN KIỂM TRA (CHECKWEIGHER) - <span id="today-lbl"></span></h1>
+    <div class="status" id="sync-status">Đang tải dữ liệu...</div>
+  </div>
+  <div class="grid">
+    <div class="card" id="card-B">
+      <div class="line-title"><span>LINE B</span><span id="time-B" style="font-size:18px;color:#475569;">--:--:--</span></div>
+      <div class="big-weight" id="last-B">--.-- kg</div>
+      <div class="stat-box" id="stat-B">Đang chờ dữ liệu...</div>
+      <table><thead><tr><th>Giờ</th><th>Mã lệnh</th><th>Khối lượng</th></tr></thead><tbody id="tbl-B"></tbody></table>
+    </div>
+    <div class="card" id="card-A">
+      <div class="line-title"><span>LINE A</span><span id="time-A" style="font-size:18px;color:#475569;">--:--:--</span></div>
+      <div class="big-weight" id="last-A">--.-- kg</div>
+      <div class="stat-box" id="stat-A">Đang chờ dữ liệu...</div>
+      <table><thead><tr><th>Giờ</th><th>Mã lệnh</th><th>Khối lượng</th></tr></thead><tbody id="tbl-A"></tbody></table>
+    </div>
+  </div>
+
+  <script>
+    const REPO = "tqv1991-code/checkweigher-data";
+
+    function getTodayPaths() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      document.getElementById("today-lbl").innerText = `${dd}/${mm}/${yyyy}`;
+      return { folder: `${yyyy}-${mm}`, compact: `${yyyy}${mm}${dd}` };
+    }
+
+    async function loadLine(lineKey, lineName) {
+      const { folder, compact } = getTodayPaths();
+      const url = `https://raw.githubusercontent.com/${REPO}/main/${folder}/${encodeURIComponent(lineName)}-${compact}.csv?t=${Date.now()}`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          document.getElementById(`stat-${lineKey}`).innerText = "Chưa có dữ liệu chạy hàng hôm nay.";
+          return;
+        }
+        const text = await res.text();
+        const lines = text.trim().split(/\r?\n/);
+        const rows = [];
+        for (const l of lines) {
+          const p = l.split(",");
+          if (p.length >= 4 && !isNaN(parseFloat(p[3])) && p[0].includes("-")) {
+            rows.push({ gio: p[1], lenh: p[2], kg: parseFloat(p[3]) });
+          }
+        }
+        if (rows.length === 0) return;
+
+        let c20 = 0, k20 = 0, c25 = 0, k25 = 0;
+        rows.forEach(r => {
+          if (r.kg < 22.5) { c20++; k20 += r.kg; }
+          else { c25++; k25 += r.kg; }
+        });
+
+        const last = rows[rows.length - 1];
+        document.getElementById(`last-${lineKey}`).innerText = `${last.kg.toFixed(2)} kg`;
+        document.getElementById(`time-${lineKey}`).innerText = `Cập nhật: ${last.gio}`;
+        document.getElementById(`stat-${lineKey}`).innerHTML = `
+          <div class="row c20"><span>Bao 20kg: ${c20} bao</span><span>KL 20kg: ${k20.toFixed(2)} kg</span></div>
+          <div class="row c25"><span>Bao 25kg: ${c25} bao</span><span>KL 25kg: ${k25.toFixed(2)} kg</span></div>
+          <div class="row ctot"><span>Tổng cộng: ${rows.length} bao</span><span>Tổng KL: ${(k20 + k25).toFixed(2)} kg</span></div>
+        `;
+
+        const recent = rows.slice(-8).reverse();
+        document.getElementById(`tbl-${lineKey}`).innerHTML = recent.map(r =>
+          `<tr><td>${r.gio}</td><td>${r.lenh}</td><td><b>${r.kg.toFixed(2)} kg</b></td></tr>`
+        ).join("");
+      } catch (e) {}
+    }
+
+    async function refreshAll() {
+      await Promise.all([loadLine("B", "Line B"), loadLine("A", "Line A")]);
+      const nowStr = new Date().toLocaleTimeString("vi-VN");
+      document.getElementById("sync-status").innerText = `Tự động cập nhật (30s) • Lần cuối: ${nowStr}`;
+    }
+
+    refreshAll();
+    setInterval(refreshAll, 30000);
+  </script>
+</body>
+</html>
