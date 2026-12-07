@@ -1,10 +1,10 @@
 {
   "line": "LINE_A",
-  "ok": 1233,
+  "ok": 1234,
   "ng": 122,
-  "cycle_time": "1796 ms",
-  "result_l1": "GDLINEABAO1",
-  "result_l2": "NSX/MFD07/12/2616:20",
+  "cycle_time": "1656 ms",
+  "result_l1": "GDLINEABAO2",
+  "result_l2": "NSX/MFD07/12/2616:22",
   "result_l3": "",
-  "updated_at": "2026-12-07 16:24:28"
+  "updated_at": "2026-12-07 16:25:58"
 }
