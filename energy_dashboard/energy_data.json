@@ -1,4 +1,19 @@
-[
+﻿[
+  {
+    "report_date": "2026-12-07",
+    "updated_at": "07/12/2026 17:07",
+    "period": "11/29/2026 12:15:00 AM -> 12/6/2026 12:00:00 AM",
+    "devices": [
+      {
+        "device": "Điện Tổng (ACB 2500A)",
+        "start_time": "11/29/2026 12:15:00 AM",
+        "end_time": "12/6/2026 12:00:00 AM",
+        "start_kwh": 2566741.25,
+        "end_kwh": 2578203.75,
+        "consumed_kwh": 11462.5
+      }
+    ]
+  },
   {
     "updated_at": "07/12/2026 07:30",
     "devices": [
