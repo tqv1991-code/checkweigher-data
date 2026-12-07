@@ -1,113 +1,368 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Báo Cáo Điện Năng Hàng Tuần - Provimi</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; margin: 0; padding: 20px; color: #333; }
-        .container { max-width: 1050px; margin: auto; }
-        .header { background: #006837; color: white; padding: 22px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,104,55,0.15); }
-        .header h1 { margin: 0 0 8px 0; font-size: 22px; }
-        .header p { margin: 0; opacity: 0.9; font-size: 14px; }
-        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 15px; margin-bottom: 25px; }
-        .card { background: white; padding: 18px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-top: 4px solid #006837; }
-        .card h3 { margin: 0 0 10px 0; font-size: 14px; color: #555; min-height: 36px; }
-        .card .kwh { font-size: 24px; font-weight: bold; color: #006837; }
-        .card .sub { font-size: 12px; color: #888; margin-top: 8px; }
-        .box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 20px; }
-        .box h3 { margin-top: 0; color: #006837; font-size: 16px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-        th, td { padding: 12px 10px; border-bottom: 1px solid #eee; text-align: right; }
-        th:first-child, td:first-child { text-align: left; }
-        th { background: #f8f9fa; color: #444; font-weight: 600; }
-        .btn-csv { display: inline-block; background: #006837; color: white; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; float: right; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Điện Năng Hàng Tuần - Provimi</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; padding: 20px; background: #f3f6f4; color: #1f2937; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.15);
+    }
+    .header h1 { margin: 0 0 6px 0; font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .header .sub { font-size: 13px; opacity: 0.92; }
+    .btn-csv {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: 0.2s;
+    }
+    .btn-csv:hover { background: rgba(255,255,255,0.28); }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .kpi-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      border-top: 4px solid #059669;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .kpi-title { font-size: 13px; font-weight: 600; color: #4b5563; min-height: 36px; }
+    .kpi-value { font-size: 24px; font-weight: 700; color: #065f46; margin: 8px 0 4px 0; }
+    .kpi-sub { font-size: 12px; color: #6b7280; margin-bottom: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-down { background: #dcfce7; color: #15803d; } /* Giảm điện -> tốt */
+    .badge-up { background: #fee2e2; color: #b91c1c; }   /* Tăng điện -> cảnh báo */
+    .badge-neutral { background: #f3f4f6; color: #4b5563; }
+
+    /* Chart & Table Boxes */
+    .box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .box h2 { margin: 0; font-size: 16px; color: #065f46; }
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .charts-row { grid-template-columns: 1fr; } }
+    .chart-wrap { position: relative; height: 320px; width: 100%; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      padding: 12px 10px;
+      background: #f8fafc;
+      color: #475569;
+      border-bottom: 2px solid #e2e8f0;
+      font-weight: 600;
+    }
+    td { padding: 12px 10px; border-bottom: 1px solid #f1f5f9; }
+    tr:hover td { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .bold-green { font-weight: 700; color: #059669; }
+    select.week-select {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      color: #1e293b;
+      background: #fff;
+    }
+  </style>
 </head>
 <body>
 <div class="container">
-    <div class="header">
-        <a href="weekly_energy_summary.csv" class="btn-csv">⬇ Tải file Excel (CSV)</a>
-        <h1>📊 BÁO CÁO SẢN LƯỢNG ĐIỆN HÀNG TUẦN</h1>
-        <p id="period-info">Đang tải dữ liệu...</p>
+  <div class="header">
+    <div>
+      <h1>📊 Báo Cáo Sản Lượng Điện Hàng Tuần</h1>
+      <div class="sub" id="periodInfo">Đang tải dữ liệu...</div>
     </div>
+    <a class="btn-csv" href="weekly_energy_summary.csv" download>⬇ Tải file Excel (CSV)</a>
+  </div>
 
-    <div class="cards" id="cards-container"></div>
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <div class="charts-row">
+    <div class="box">
+      <div class="box-header">
+        <h2>So sánh Tuần này vs Tuần trước (kWh)</h2>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="compareChart"></canvas>
+      </div>
+    </div>
 
     <div class="box">
-        <h3>Biểu đồ tiêu thụ điện các cụm thiết bị (kWh)</h3>
-        <canvas id="energyChart" height="95"></canvas>
+      <div class="box-header">
+        <h2>Xu hướng tiêu thụ qua các tuần (kWh)</h2>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="trendChart"></canvas>
+      </div>
     </div>
+  </div>
 
-    <div class="box">
-        <h3>Chi tiết chỉ số công tơ tuần gần nhất</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Thiết bị / Khu vực</th>
-                    <th>Chỉ số đầu kỳ (kWh)</th>
-                    <th>Chỉ số cuối kỳ (kWh)</th>
-                    <th>Tiêu thụ tuần (kWh)</th>
-                </tr>
-            </thead>
-            <tbody id="detail-table"></tbody>
-        </table>
+  <div class="box">
+    <div class="box-header">
+      <h2>Bảng đối chiếu chi tiết chỉ số công tơ & chênh lệch tuần</h2>
+      <div>
+        <label for="weekSelector" style="font-size:13px;color:#475569;margin-right:6px;">Chọn kỳ xem:</label>
+        <select id="weekSelector" class="week-select"></select>
+      </div>
     </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Thiết bị / Khu vực</th>
+            <th class="num">Chỉ số đầu kỳ (kWh)</th>
+            <th class="num">Chỉ số cuối kỳ (kWh)</th>
+            <th class="num">Tuần này (kWh)</th>
+            <th class="num">Tuần trước (kWh)</th>
+            <th class="num">Chênh lệch</th>
+          </tr>
+        </thead>
+        <tbody id="detailTableBody"></tbody>
+      </table>
+    </div>
+  </div>
 </div>
 
 <script>
-    fetch('energy_data.json?t=' + new Date().getTime())
-        .then(res => res.json())
-        .then(data => {
-            if (!data || data.length === 0) return;
-            const latest = data[0];
-            const firstDev = latest.devices[0];
+  let allHistory = [];
+  let compareChartInstance = null;
+  let trendChartInstance = null;
 
-            document.getElementById('period-info').innerText =
-                `Kỳ đo: ${firstDev.period_from} ➔ ${firstDev.period_to}  |  Cập nhật: ${latest.updated_at}`;
+  function fmt(num, digits = 2) {
+    if (num === null || num === undefined || isNaN(num)) return "-";
+    return Number(num).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
 
-            const cardsDiv = document.getElementById('cards-container');
-            const tbody = document.getElementById('detail-table');
-            const labels = [];
-            const values = [];
+  function getPeriodLabel(record) {
+    if (record.period && !record.period.includes("undefined")) return record.period;
+    const d0 = (record.devices && record.devices[0]) || {};
+    if (d0.start_time && d0.end_time) return `${d0.start_time} → ${d0.end_time}`;
+    return `Kỳ báo cáo ngày ${record.updated_at || record.report_date}`;
+  }
 
-            latest.devices.forEach(item => {
-                cardsDiv.innerHTML += `
-                    <div class="card">
-                        <h3>${item.device}</h3>
-                        <div class="kwh">${item.consumed_kwh.toLocaleString('en-US', {minimumFractionDigits: 2})} kWh</div>
-                        <div class="sub">Chỉ số cuối: ${item.end_kwh.toLocaleString('en-US')}</div>
-                    </div>
-                `;
+  function getShortWeekLabel(record) {
+    const raw = record.updated_at || record.report_date || "";
+    return raw.split(" ")[0]; // VD: 07/12/2026
+  }
 
-                tbody.innerHTML += `
-                    <tr>
-                        <td><strong>${item.device}</strong></td>
-                        <td>${item.start_kwh.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
-                        <td>${item.end_kwh.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
-                        <td style="color:#006837; font-weight:bold;">${item.consumed_kwh.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
-                    </tr>
-                `;
+  async function loadDashboard() {
+    try {
+      const res = await fetch(`energy_data.json?t=${Date.now()}`);
+      allHistory = await res.json();
+      if (!allHistory || allHistory.length === 0) return;
 
-                labels.push(item.device);
-                values.push(item.consumed_kwh);
-            });
+      // Đổ danh sách tuần vào dropdown chọn kỳ
+      const selector = document.getElementById("weekSelector");
+      selector.innerHTML = "";
+      allHistory.forEach((rec, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `Kỳ ${getShortWeekLabel(rec)} ${idx === 0 ? "(Mới nhất)" : ""}`;
+        selector.appendChild(opt);
+      });
 
-            new Chart(document.getElementById('energyChart'), {
-                type: 'bar',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: 'Tiêu thụ tuần (kWh)',
-                        data: values,
-                        backgroundColor: ['#006837', '#198754', '#20c997', '#0dcaf0', '#6f42c1'],
-                        borderRadius: 6
-                    }]
-                },
-                options: { responsive: true, plugins: { legend: { display: false } } }
-            });
-        });
+      selector.addEventListener("change", (e) => renderSelectedWeek(Number(e.target.value)));
+
+      renderSelectedWeek(0);
+      renderTrendChart();
+    } catch (err) {
+      document.getElementById("periodInfo").textContent = "Lỗi tải dữ liệu từ energy_data.json";
+      console.error(err);
+    }
+  }
+
+  function renderSelectedWeek(index) {
+    const current = allHistory[index];
+    const previous = allHistory[index + 1] || null;
+
+    const prevMap = {};
+    if (previous && previous.devices) {
+      previous.devices.forEach(d => { prevMap[d.device] = Number(d.consumed_kwh); });
+    }
+
+    document.getElementById("periodInfo").textContent =
+      `Kỳ đo: ${getPeriodLabel(current)}  |  Cập nhật: ${current.updated_at || current.report_date}`;
+
+    // 1. Render KPI Cards
+    const kpiGrid = document.getElementById("kpiGrid");
+    kpiGrid.innerHTML = "";
+
+    const labels = [];
+    const curValues = [];
+    const prevValues = [];
+
+    // 2. Render Table Rows
+    const tbody = document.getElementById("detailTableBody");
+    tbody.innerHTML = "";
+
+    current.devices.forEach(d => {
+      const curVal = Number(d.consumed_kwh);
+      const prevVal = prevMap[d.device] !== undefined ? prevMap[d.device] : null;
+
+      labels.push(d.device);
+      curValues.push(curVal);
+      prevValues.push(prevVal !== null ? prevVal : 0);
+
+      let badgeHtml = `<span class="badge badge-neutral">Chưa có tuần trước</span>`;
+      let diffText = "-";
+
+      if (prevVal !== null && prevVal > 0) {
+        const diff = curVal - prevVal;
+        const pct = (diff / prevVal) * 100;
+        const sign = diff > 0 ? "+" : "";
+        const arrow = diff > 0 ? "▲" : (diff < 0 ? "▼" : "•");
+        const cls = diff > 0 ? "badge-up" : (diff < 0 ? "badge-down" : "badge-neutral");
+        badgeHtml = `<span class="badge ${cls}">${arrow} ${sign}${pct.toFixed(1)}% (${sign}${fmt(diff, 1)} kWh)</span>`;
+        diffText = `<span class="badge ${cls}">${arrow} ${sign}${fmt(diff, 2)} (${sign}${pct.toFixed(1)}%)</span>`;
+      }
+
+      // Card
+      kpiGrid.innerHTML += `
+        <div class="kpi-card">
+          <div class="kpi-title">${d.device}</div>
+          <div class="kpi-value">${fmt(curVal)} kWh</div>
+          <div class="kpi-sub">Chỉ số cuối: ${fmt(d.end_kwh)}</div>
+          ${badgeHtml}
+        </div>
+      `;
+
+      // Table Row
+      tbody.innerHTML += `
+        <tr>
+          <td><strong>${d.device}</strong></td>
+          <td class="num">${fmt(d.start_kwh)}</td>
+          <td class="num">${fmt(d.end_kwh)}</td>
+          <td class="num bold-green">${fmt(curVal)}</td>
+          <td class="num">${prevVal !== null ? fmt(prevVal) : "-"}</td>
+          <td class="num">${diffText}</td>
+        </tr>
+      `;
+    });
+
+    // 3. Render Grouped Bar Chart (Tuần này vs Tuần trước)
+    const ctx = document.getElementById("compareChart").getContext("2d");
+    if (compareChartInstance) compareChartInstance.destroy();
+
+    const datasets = [
+      {
+        label: `Tuần này (${getShortWeekLabel(current)})`,
+        data: curValues,
+        backgroundColor: "#059669",
+        borderRadius: 6
+      }
+    ];
+
+    if (previous) {
+      datasets.unshift({
+        label: `Tuần trước (${getShortWeekLabel(previous)})`,
+        data: prevValues,
+        backgroundColor: "#94a3b8",
+        borderRadius: 6
+      });
+    }
+
+    compareChartInstance = new Chart(ctx, {
+      type: "bar",
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: "top" } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  }
+
+  function renderTrendChart() {
+    // Đảo ngược thứ tự để trục X chạy từ tuần cũ nhất -> tuần mới nhất
+    const chrono = [...allHistory].reverse();
+    const weekLabels = chrono.map(r => getShortWeekLabel(r));
+
+    const deviceNames = allHistory[0].devices.map(d => d.device);
+    const colors = ["#065f46", "#0284c7", "#d97706", "#7c3aed", "#db2777"];
+
+    const datasets = deviceNames.map((devName, i) => {
+      const dataPoints = chrono.map(rec => {
+        const found = (rec.devices || []).find(item => item.device === devName);
+        return found ? Number(found.consumed_kwh) : null;
+      });
+      return {
+        label: devName,
+        data: dataPoints,
+        borderColor: colors[i % colors.length],
+        backgroundColor: colors[i % colors.length],
+        tension: 0.25,
+        borderWidth: 2.5,
+        pointRadius: 4
+      };
+    });
+
+    const ctxTrend = document.getElementById("trendChart").getContext("2d");
+    if (trendChartInstance) trendChartInstance.destroy();
+
+    trendChartInstance = new Chart(ctxTrend, {
+      type: "line",
+      data: { labels: weekLabels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: "top" } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  }
+
+  loadDashboard();
 </script>
 </body>
 </html>
