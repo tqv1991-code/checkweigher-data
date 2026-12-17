@@ -12,11 +12,12 @@
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .card { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); min-width: 0; }
     .line-title { font-size: 22px; font-weight: 800; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .top-weight-box { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 8px 16px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 12px; }
-    .big-weight { font-size: clamp(32px, 2.8vw, 44px); font-weight: 800; color: #15803d; line-height: 1.1; }
-    .last-meta { text-align: right; font-size: 14px; color: #475569; font-weight: 700; }
+    .top-weight-box { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 8px 16px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 12px; gap: 10px; }
+    .big-weight { font-size: clamp(32px, 2.8vw, 44px); font-weight: 800; color: #15803d; line-height: 1.1; white-space: nowrap; }
+    .last-meta { text-align: right; font-size: 14px; color: #475569; font-weight: 700; line-height: 1.45; }
+    .avg-inline { color: #0369a1; font-weight: 800; font-size: 14.5px; }
 
-    /* Bảng tổng hợp 2 ca + Tổng ngày thoáng, không rớt dòng */
+    /* Bảng tổng hợp 2 ca + Tổng ngày từng line */
     table.shift-tbl { width: 100%; border-collapse: collapse; margin-bottom: 12px; table-layout: fixed; border: 1.5px solid #cbd5e1; }
     table.shift-tbl th, table.shift-tbl td { border: 1px solid #cbd5e1; text-align: center; padding: 10px 4px; overflow: hidden; }
     table.shift-tbl col.col-type { width: 48px; }
@@ -43,6 +44,47 @@
     table.log-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     table.log-tbl th, table.log-tbl td { border-bottom: 1px solid #e2e8f0; padding: 5px 10px; text-align: left; }
     table.log-tbl th { background: #f8fafc; color: #475569; font-size: 12.5px; }
+
+    /* Khung TỔNG 2 LINE đặt dưới ở giữa */
+    .summary-wrap { display: flex; justify-content: center; margin-top: 14px; }
+    .summary-card {
+      background: #ffffff;
+      border: 2px solid #0284c7;
+      border-radius: 12px;
+      padding: 14px 20px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.14);
+      width: 100%;
+      max-width: 980px;
+    }
+    .summary-title {
+      text-align: center;
+      font-size: clamp(15px, 1.3vw, 19px);
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .sum-box {
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .sum-box.ca1 { background: #eff6ff; border-color: #93c5fd; }
+    .sum-box.ca2 { background: #f0fdf4; border-color: #86efac; }
+    .sum-box.day { background: #fffbeb; border-color: #fcd34d; }
+    .sum-box.avg { background: #f0f9ff; border-color: #38bdf8; }
+    .sum-lbl { font-size: 12px; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 4px; white-space: nowrap; }
+    .sum-kg { font-size: clamp(17px, 1.6vw, 24px); font-weight: 900; color: #0f172a; white-space: nowrap; line-height: 1.2; }
+    .sum-box.day .sum-kg { color: #b45309; }
+    .sum-box.avg .sum-kg { color: #0369a1; }
+    .sum-sub { font-size: 12.5px; font-weight: 700; color: #475569; margin-top: 2px; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -60,7 +102,10 @@
       </div>
       <div class="top-weight-box">
         <div class="big-weight" id="last-B">--.-- kg</div>
-        <div class="last-meta" id="meta-B">Mã lệnh: ---</div>
+        <div class="last-meta">
+          <div id="meta-B">Mã lệnh: ---</div>
+          <div class="avg-inline" id="avg-B">TB 10 bao gần nhất: --.-- kg</div>
+        </div>
       </div>
       <div id="stat-B">Đang chờ dữ liệu...</div>
       <div class="log-header">5 bao gần nhất</div>
@@ -78,7 +123,10 @@
       </div>
       <div class="top-weight-box">
         <div class="big-weight" id="last-A">--.-- kg</div>
-        <div class="last-meta" id="meta-A">Mã lệnh: ---</div>
+        <div class="last-meta">
+          <div id="meta-A">Mã lệnh: ---</div>
+          <div class="avg-inline" id="avg-A">TB 10 bao gần nhất: --.-- kg</div>
+        </div>
       </div>
       <div id="stat-A">Đang chờ dữ liệu...</div>
       <div class="log-header">5 bao gần nhất</div>
@@ -89,11 +137,40 @@
     </div>
   </div>
 
+  <!-- KHUNG TỔNG 2 LINE ĐẶT DƯỚI Ở GIỮA -->
+  <div class="summary-wrap">
+    <div class="summary-card">
+      <div class="summary-title">TỔNG HỢP SẢN LƯỢNG 2 LINE (LINE B + LINE A)</div>
+      <div class="summary-grid">
+        <div class="sum-box ca1">
+          <div class="sum-lbl">Ca 1 (06h-14h)</div>
+          <div class="sum-kg" id="tot2-ca1-kg">0.00 kg</div>
+          <div class="sum-sub" id="tot2-ca1-bag">(0 bao)</div>
+        </div>
+        <div class="sum-box ca2">
+          <div class="sum-lbl">Ca 2 (14h-22h)</div>
+          <div class="sum-kg" id="tot2-ca2-kg">0.00 kg</div>
+          <div class="sum-sub" id="tot2-ca2-bag">(0 bao)</div>
+        </div>
+        <div class="sum-box day">
+          <div class="sum-lbl">Tổng cả ngày</div>
+          <div class="sum-kg" id="tot2-day-kg">0.00 kg</div>
+          <div class="sum-sub" id="tot2-day-bag">(0 bao)</div>
+        </div>
+        <div class="sum-box avg">
+          <div class="sum-lbl">TB 10 bao gần nhất</div>
+          <div class="sum-kg" id="tot2-avg-kg">--.-- kg</div>
+          <div class="sum-sub" id="tot2-avg-sub">(Line B + A)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const REPO = "tqv1991-code/checkweigher-data";
 
     function fmtKg(val) {
-      return val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " kg";
+      return Number(val || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " kg";
     }
 
     function getTodayPaths() {
@@ -126,11 +203,13 @@
     async function loadLine(lineKey, lineName) {
       const { folder, compact } = getTodayPaths();
       const url = `https://raw.githubusercontent.com/${REPO}/main/${folder}/${encodeURIComponent(lineName)}-${compact}.csv?t=${Date.now()}`;
+      const emptyResult = { ca1: emptyBucket(), ca2: emptyBucket(), day: emptyBucket(), last10: [] };
       try {
         const res = await fetch(url);
         if (!res.ok) {
           document.getElementById(`stat-${lineKey}`).innerHTML = "<p style='font-size:16px;color:#64748b;'>Chưa có dữ liệu chạy hàng hôm nay.</p>";
-          return;
+          document.getElementById(`avg-${lineKey}`).innerText = "TB 10 bao gần nhất: --.-- kg";
+          return emptyResult;
         }
         const text = await res.text();
         const lines = text.trim().split(/\r?\n/);
@@ -141,7 +220,7 @@
             rows.push({ gio: p[1], lenh: p[2], kg: parseFloat(p[3]) });
           }
         }
-        if (rows.length === 0) return;
+        if (rows.length === 0) return emptyResult;
 
         const ca1 = emptyBucket(), ca2 = emptyBucket(), day = emptyBucket();
         rows.forEach(r => {
@@ -152,9 +231,13 @@
         });
 
         const last = rows[rows.length - 1];
+        const last10 = rows.slice(-10);
+        const avg10 = last10.reduce((s, r) => s + r.kg, 0) / last10.length;
+
         document.getElementById(`last-${lineKey}`).innerText = `${last.kg.toFixed(2)} kg`;
         document.getElementById(`time-${lineKey}`).innerText = `Cập nhật: ${last.gio}`;
         document.getElementById(`meta-${lineKey}`).innerText = `Mã lệnh: ${last.lenh}`;
+        document.getElementById(`avg-${lineKey}`).innerText = `TB 10 bao gần nhất: ${avg10.toFixed(2)} kg`;
 
         document.getElementById(`stat-${lineKey}`).innerHTML = `
           <table class="shift-tbl">
@@ -196,11 +279,42 @@
         document.getElementById(`tbl-${lineKey}`).innerHTML = recent.map(r =>
           `<tr><td>${r.gio}</td><td>${r.lenh}</td><td><b>${r.kg.toFixed(2)} kg</b></td></tr>`
         ).join("");
-      } catch (e) {}
+
+        return { ca1, ca2, day, last10 };
+      } catch (e) {
+        return emptyResult;
+      }
     }
 
     async function refreshAll() {
-      await Promise.all([loadLine("B", "Line B"), loadLine("A", "Line A")]);
+      const [resB, resA] = await Promise.all([loadLine("B", "Line B"), loadLine("A", "Line A")]);
+
+      // Cộng tổng 2 line
+      const ca1Kg = resB.ca1.ktot + resA.ca1.ktot;
+      const ca1Bag = resB.ca1.ctot + resA.ca1.ctot;
+      const ca2Kg = resB.ca2.ktot + resA.ca2.ktot;
+      const ca2Bag = resB.ca2.ctot + resA.ca2.ctot;
+      const dayKg = resB.day.ktot + resA.day.ktot;
+      const dayBag = resB.day.ctot + resA.day.ctot;
+
+      document.getElementById("tot2-ca1-kg").innerText = fmtKg(ca1Kg);
+      document.getElementById("tot2-ca1-bag").innerText = `(${ca1Bag} bao)`;
+      document.getElementById("tot2-ca2-kg").innerText = fmtKg(ca2Kg);
+      document.getElementById("tot2-ca2-bag").innerText = `(${ca2Bag} bao)`;
+      document.getElementById("tot2-day-kg").innerText = fmtKg(dayKg);
+      document.getElementById("tot2-day-bag").innerText = `(${dayBag} bao)`;
+
+      // Trung bình 10 bao gần nhất gộp cả 2 line (sắp xếp theo giờ mới nhất)
+      const combined = [...resB.last10, ...resA.last10].sort((x, y) => x.gio.localeCompare(y.gio)).slice(-10);
+      if (combined.length > 0) {
+        const avgCombined = combined.reduce((s, r) => s + r.kg, 0) / combined.length;
+        document.getElementById("tot2-avg-kg").innerText = `${avgCombined.toFixed(2)} kg`;
+        document.getElementById("tot2-avg-sub").innerText = `(${combined.length} bao mới nhất)`;
+      } else {
+        document.getElementById("tot2-avg-kg").innerText = "--.-- kg";
+        document.getElementById("tot2-avg-sub").innerText = "(Chưa có dữ liệu)";
+      }
+
       const nowStr = new Date().toLocaleTimeString("vi-VN");
       document.getElementById("sync-status").innerText = `Tự động cập nhật (30s) • Lần cuối: ${nowStr}`;
     }
