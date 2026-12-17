@@ -13,34 +13,26 @@
     .card { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); min-width: 0; }
     .line-title { font-size: 22px; font-weight: 800; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
 
-    /* Khung trên: Trọng lượng hiện tại (trái) | TB 10 bao (giữa, to) | Mã lệnh (phải) */
+    /* Khung trên: Chỉ giữ TRUNG BÌNH 10 BAO GẦN NHẤT (bự, rõ) | Mã lệnh (phải) */
     .top-weight-box {
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      background: #f8fafc;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      margin-bottom: 12px;
-      gap: 12px;
-    }
-    .big-weight {
-      font-size: clamp(24px, 2vw, 32px);
-      font-weight: 800;
-      color: #15803d;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-    .avg-center-box {
-      text-align: center;
       background: #f0f9ff;
-      border: 1.5px solid #38bdf8;
+      padding: 8px 16px;
       border-radius: 8px;
-      padding: 4px 12px;
+      border: 1.5px solid #38bdf8;
+      margin-bottom: 12px;
+      gap: 14px;
+    }
+    .avg-main {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: nowrap;
     }
     .avg-label {
-      font-size: 11px;
+      font-size: clamp(12px, 1.05vw, 15px);
       font-weight: 800;
       color: #0369a1;
       text-transform: uppercase;
@@ -48,18 +40,20 @@
       white-space: nowrap;
     }
     .avg-val {
-      font-size: clamp(22px, 1.9vw, 28px);
+      font-size: clamp(26px, 2.3vw, 34px);
       font-weight: 900;
       color: #0c4a6e;
-      line-height: 1.15;
+      line-height: 1.1;
       white-space: nowrap;
     }
     .last-meta {
       text-align: right;
-      font-size: 14px;
-      color: #475569;
+      font-size: 14.5px;
+      color: #334155;
       font-weight: 700;
       white-space: nowrap;
+      padding-left: 14px;
+      border-left: 1.5px solid #bae6fd;
     }
 
     /* Bảng tổng hợp 2 ca + Tổng ngày từng line */
@@ -84,19 +78,19 @@
     .ctot-ca { color: #0f172a; background: #f8fafc; }
     .ctot-day { color: #b45309; background: #fffbeb; }
 
-    /* Bảng lịch sử 5 bao gần nhất gọn nhẹ */
+    /* Bảng lịch sử 8 bao gần nhất */
     .log-header { font-size: 12px; font-weight: 800; color: #64748b; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
     table.log-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    table.log-tbl th, table.log-tbl td { border-bottom: 1px solid #e2e8f0; padding: 5px 10px; text-align: left; }
+    table.log-tbl th, table.log-tbl td { border-bottom: 1px solid #e2e8f0; padding: 4px 10px; text-align: left; }
     table.log-tbl th { background: #f8fafc; color: #475569; font-size: 12.5px; }
 
     /* Khung TỔNG 2 LINE đặt dưới ở giữa (3 ô: CA 1 | CA 2 | TỔNG CẢ NGÀY TO) */
-    .summary-wrap { display: flex; justify-content: center; margin-top: 14px; }
+    .summary-wrap { display: flex; justify-content: center; margin-top: 12px; }
     .summary-card {
       background: #ffffff;
       border: 2px solid #0284c7;
       border-radius: 12px;
-      padding: 14px 22px;
+      padding: 12px 22px;
       box-shadow: 0 4px 12px rgba(2, 132, 199, 0.14);
       width: 100%;
       max-width: 980px;
@@ -106,7 +100,7 @@
       font-size: clamp(15px, 1.3vw, 19px);
       font-weight: 800;
       color: #0f172a;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       letter-spacing: 0.3px;
     }
     .summary-grid {
@@ -117,7 +111,7 @@
     }
     .sum-box {
       border-radius: 10px;
-      padding: 12px 10px;
+      padding: 10px 10px;
       text-align: center;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
@@ -133,7 +127,6 @@
     .sum-kg { font-size: clamp(18px, 1.7vw, 26px); font-weight: 900; color: #0f172a; white-space: nowrap; line-height: 1.2; }
     .sum-sub { font-size: 13px; font-weight: 700; color: #475569; margin-top: 3px; white-space: nowrap; }
 
-    /* Phóng to riêng ô TỔNG CẢ NGÀY */
     .sum-box.day .sum-lbl { font-size: 14px; color: #92400e; }
     .sum-box.day .sum-kg { font-size: clamp(22px, 2.2vw, 34px); color: #b45309; }
     .sum-box.day .sum-sub { font-size: 14px; color: #78350f; }
@@ -153,15 +146,14 @@
         <span id="time-B" style="font-size:14px;color:#475569;font-weight:600;">--:--:--</span>
       </div>
       <div class="top-weight-box">
-        <div class="big-weight" id="last-B">--.-- kg</div>
-        <div class="avg-center-box">
-          <div class="avg-label">Trung bình 10 bao</div>
-          <div class="avg-val" id="avg-B">--.-- kg</div>
+        <div class="avg-main">
+          <span class="avg-label">Trung bình 10 bao gần nhất</span>
+          <span class="avg-val" id="avg-B">--.-- kg</span>
         </div>
         <div class="last-meta" id="meta-B">Mã lệnh: ---</div>
       </div>
       <div id="stat-B">Đang chờ dữ liệu...</div>
-      <div class="log-header">5 bao gần nhất</div>
+      <div class="log-header">8 bao gần nhất</div>
       <table class="log-tbl">
         <thead><tr><th>Giờ</th><th>Mã lệnh</th><th>Khối lượng</th></tr></thead>
         <tbody id="tbl-B"></tbody>
@@ -175,15 +167,14 @@
         <span id="time-A" style="font-size:14px;color:#475569;font-weight:600;">--:--:--</span>
       </div>
       <div class="top-weight-box">
-        <div class="big-weight" id="last-A">--.-- kg</div>
-        <div class="avg-center-box">
-          <div class="avg-label">Trung bình 10 bao</div>
-          <div class="avg-val" id="avg-A">--.-- kg</div>
+        <div class="avg-main">
+          <span class="avg-label">Trung bình 10 bao gần nhất</span>
+          <span class="avg-val" id="avg-A">--.-- kg</span>
         </div>
         <div class="last-meta" id="meta-A">Mã lệnh: ---</div>
       </div>
       <div id="stat-A">Đang chờ dữ liệu...</div>
-      <div class="log-header">5 bao gần nhất</div>
+      <div class="log-header">8 bao gần nhất</div>
       <table class="log-tbl">
         <thead><tr><th>Giờ</th><th>Mã lệnh</th><th>Khối lượng</th></tr></thead>
         <tbody id="tbl-A"></tbody>
@@ -283,7 +274,6 @@
         const last10 = rows.slice(-10);
         const avg10 = last10.reduce((s, r) => s + r.kg, 0) / last10.length;
 
-        document.getElementById(`last-${lineKey}`).innerText = `${last.kg.toFixed(2)} kg`;
         document.getElementById(`time-${lineKey}`).innerText = `Cập nhật: ${last.gio}`;
         document.getElementById(`meta-${lineKey}`).innerText = `Mã lệnh: ${last.lenh}`;
         document.getElementById(`avg-${lineKey}`).innerText = `${avg10.toFixed(2)} kg`;
@@ -324,7 +314,7 @@
           </table>
         `;
 
-        const recent = rows.slice(-5).reverse();
+        const recent = rows.slice(-8).reverse();
         document.getElementById(`tbl-${lineKey}`).innerHTML = recent.map(r =>
           `<tr><td>${r.gio}</td><td>${r.lenh}</td><td><b>${r.kg.toFixed(2)} kg</b></td></tr>`
         ).join("");
