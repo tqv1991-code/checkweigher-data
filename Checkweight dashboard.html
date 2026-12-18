@@ -229,7 +229,6 @@
       document.getElementById(`time-${lineKey}`).innerText = `Cập nhật: ${d.last_time || "--:--:--"}`;
       document.getElementById(`meta-${lineKey}`).innerText = `Mã lệnh: ${d.last_job || "---"}`;
 
-      // Lấy avg10 trực tiếp từ JSON (nếu chưa có thì tự tính từ danh sách recent)
       let avgText = "--.-- kg";
       if (typeof d.avg10 === "number" && d.avg10 > 0) {
         avgText = `${d.avg10.toFixed(2)} kg`;
