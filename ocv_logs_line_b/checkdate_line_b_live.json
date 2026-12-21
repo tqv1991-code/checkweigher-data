@@ -1,12 +1,12 @@
 {
   "line": "LINE_B",
   "ok": 2331,
-  "ng": 342,
-  "cycle_time": "1834 ms",
-  "result_l1": "GOLOT0001995458BAO293",
+  "ng": 343,
+  "cycle_time": "1897 ms",
+  "result_l1": "GDLOT0001995458BAO294",
   "result_l2": "LINEBNSX/MFD21/12/2620:44",
   "result_l3": "",
-  "updated_at": "2026-12-21 20:51:04",
+  "updated_at": "2026-12-21 20:51:13",
   "total_ok_raw": 6557,
-  "total_ng_raw": 394
+  "total_ng_raw": 395
 }
