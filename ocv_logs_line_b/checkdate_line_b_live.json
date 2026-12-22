@@ -1,12 +1,12 @@
 {
   "line": "LINE_B",
   "ok": 1375,
-  "ng": 123,
-  "cycle_time": "1874 ms",
-  "result_l1": "LOTO00199B801BAO21",
-  "result_l2": "LINEBNSX/MFD22/12/2616:10",
+  "ng": 124,
+  "cycle_time": "1812 ms",
+  "result_l1": "GDLDI000199BB01BAO22",
+  "result_l2": "LINEBNSX/MFD22/12/2616:11",
   "result_l3": "",
-  "updated_at": "2026-12-22 16:17:54",
+  "updated_at": "2026-12-22 16:18:04",
   "total_ok_raw": 616,
-  "total_ng_raw": 99
+  "total_ng_raw": 100
 }
