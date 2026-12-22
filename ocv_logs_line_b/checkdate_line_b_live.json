@@ -1,12 +1,12 @@
 {
   "line": "LINE_B",
-  "ok": 988,
+  "ok": 989,
   "ng": 33,
-  "cycle_time": "1861 ms",
-  "result_l1": "GDLINEBBAO190",
+  "cycle_time": "1873 ms",
+  "result_l1": "GDLINEBBAO191",
   "result_l2": "NSX/MFD22/12/2613:47",
   "result_l3": "",
-  "updated_at": "2026-12-22 13:54:14",
-  "total_ok_raw": 229,
+  "updated_at": "2026-12-22 13:54:30",
+  "total_ok_raw": 230,
   "total_ng_raw": 9
 }
