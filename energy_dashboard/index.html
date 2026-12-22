@@ -34,6 +34,7 @@
       font-size: 13px;
       font-weight: 600;
       border: 1px solid rgba(255,255,255,0.3);
+      cursor: pointer;
       transition: 0.2s;
     }
     .btn-csv:hover { background: rgba(255,255,255,0.28); }
@@ -62,8 +63,8 @@
       font-size: 12px;
       font-weight: 600;
     }
-    .badge-down { background: #dcfce7; color: #15803d; } /* Giảm điện -> tốt */
-    .badge-up { background: #fee2e2; color: #b91c1c; }   /* Tăng điện -> cảnh báo */
+    .badge-down { background: #dcfce7; color: #15803d; }
+    .badge-up { background: #fee2e2; color: #b91c1c; }
     .badge-neutral { background: #f3f4f6; color: #4b5563; }
 
     /* Chart & Table Boxes */
@@ -122,7 +123,7 @@
       <h1>📊 Báo Cáo Sản Lượng Điện Hàng Tuần</h1>
       <div class="sub" id="periodInfo">Đang tải dữ liệu...</div>
     </div>
-    <a class="btn-csv" href="weekly_energy_summary.csv" download>⬇ Tải file Excel (CSV)</a>
+    <button class="btn-csv" onclick="exportCSV()">⬇ Tải file Excel (CSV)</button>
   </div>
 
   <div class="kpi-grid" id="kpiGrid"></div>
@@ -174,6 +175,7 @@
 </div>
 
 <script>
+  const RAW_JSON_URL = "https://raw.githubusercontent.com/tqv1991-code/checkweigher-data/main/energy_dashboard/energy_data.json";
   let allHistory = [];
   let compareChartInstance = null;
   let trendChartInstance = null;
@@ -192,16 +194,15 @@
 
   function getShortWeekLabel(record) {
     const raw = record.updated_at || record.report_date || "";
-    return raw.split(" ")[0]; // VD: 07/12/2026
+    return raw.split(" ")[0];
   }
 
   async function loadDashboard() {
     try {
-      const res = await fetch(`energy_data.json?t=${Date.now()}`);
+      const res = await fetch(`${RAW_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
       allHistory = await res.json();
       if (!allHistory || allHistory.length === 0) return;
 
-      // Đổ danh sách tuần vào dropdown chọn kỳ
       const selector = document.getElementById("weekSelector");
       selector.innerHTML = "";
       allHistory.forEach((rec, idx) => {
@@ -233,7 +234,6 @@
     document.getElementById("periodInfo").textContent =
       `Kỳ đo: ${getPeriodLabel(current)}  |  Cập nhật: ${current.updated_at || current.report_date}`;
 
-    // 1. Render KPI Cards
     const kpiGrid = document.getElementById("kpiGrid");
     kpiGrid.innerHTML = "";
 
@@ -241,7 +241,6 @@
     const curValues = [];
     const prevValues = [];
 
-    // 2. Render Table Rows
     const tbody = document.getElementById("detailTableBody");
     tbody.innerHTML = "";
 
@@ -266,7 +265,6 @@
         diffText = `<span class="badge ${cls}">${arrow} ${sign}${fmt(diff, 2)} (${sign}${pct.toFixed(1)}%)</span>`;
       }
 
-      // Card
       kpiGrid.innerHTML += `
         <div class="kpi-card">
           <div class="kpi-title">${d.device}</div>
@@ -276,7 +274,6 @@
         </div>
       `;
 
-      // Table Row
       tbody.innerHTML += `
         <tr>
           <td><strong>${d.device}</strong></td>
@@ -289,7 +286,6 @@
       `;
     });
 
-    // 3. Render Grouped Bar Chart (Tuần này vs Tuần trước)
     const ctx = document.getElementById("compareChart").getContext("2d");
     if (compareChartInstance) compareChartInstance.destroy();
 
@@ -324,7 +320,6 @@
   }
 
   function renderTrendChart() {
-    // Đảo ngược thứ tự để trục X chạy từ tuần cũ nhất -> tuần mới nhất
     const chrono = [...allHistory].reverse();
     const weekLabels = chrono.map(r => getShortWeekLabel(r));
 
@@ -360,6 +355,36 @@
         scales: { y: { beginAtZero: true } }
       }
     });
+  }
+
+  function exportCSV() {
+    if (!allHistory || allHistory.length === 0) return;
+    const rows = [["Ngay_Cap_Nhat", "Thiet_Bi", "Tu_Ngay", "Den_Ngay", "Chi_So_Dau_kWh", "Chi_So_Cuoi_kWh", "Tieu_Thu_Tuan_kWh"]];
+    allHistory.forEach(rec => {
+      const upd = rec.updated_at || rec.report_date || "";
+      const pParts = (rec.period || "").split("->");
+      const pStart = pParts[0] ? pParts[0].trim() : "";
+      const pEnd = pParts[1] ? pParts[1].trim() : "";
+      (rec.devices || []).forEach(d => {
+        rows.push([
+          upd,
+          d.device,
+          d.start_time || pStart,
+          d.end_time || pEnd,
+          d.start_kwh,
+          d.end_kwh,
+          d.consumed_kwh
+        ]);
+      });
+    });
+    const csvContent = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `weekly_energy_summary_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   loadDashboard();
