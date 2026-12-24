@@ -1,12 +1,12 @@
 {
   "line": "LINE_A",
   "ok": 1785,
-  "ng": 42,
+  "ng": 43,
   "cycle_time": "1577 ms",
-  "result_l1": "/LMIFNDEABAO569",
-  "result_l2": "24/12/2617:34",
+  "result_l1": "B06:",
+  "result_l2": ":4EA,12I2",
   "result_l3": "",
-  "updated_at": "2026-12-24 17:39:34",
+  "updated_at": "2026-12-24 17:39:42",
   "total_ok_raw": 7468,
-  "total_ng_raw": 134
+  "total_ng_raw": 135
 }
