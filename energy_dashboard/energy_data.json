@@ -1,5 +1,52 @@
 ﻿[
   {
+    "report_date": "2026-12-24",
+    "updated_at": "24/12/2026 22:00",
+    "period": "12/13/2026 12:00:00 AM -> 12/20/2026 12:00:00 AM",
+    "devices": [
+      {
+        "device": "Điện Tổng (ACB 2500A)",
+        "start_time": "12/13/2026 12:00:00 AM",
+        "end_time": "12/20/2026 12:00:00 AM",
+        "start_kwh": 2590948.25,
+        "end_kwh": 2602798.25,
+        "consumed_kwh": 11850.0
+      },
+      {
+        "device": "Hệ Thống Máy Nén Khí (DB-AC)",
+        "start_time": "12/13/2026 12:00:00 AM",
+        "end_time": "12/20/2026 12:00:00 AM",
+        "start_kwh": 598108.881,
+        "end_kwh": 601584.284,
+        "consumed_kwh": 3475.4
+      },
+      {
+        "device": "Máy Nghiền (HM-310A)",
+        "start_time": "12/13/2026 12:00:00 AM",
+        "end_time": "12/20/2026 12:00:00 AM",
+        "start_kwh": 336314.641,
+        "end_kwh": 339246.798,
+        "consumed_kwh": 2932.16
+      },
+      {
+        "device": "Máy Trộn 1 (MIXER-525A)",
+        "start_time": "12/13/2026 12:00:00 AM",
+        "end_time": "12/20/2026 12:00:00 AM",
+        "start_kwh": 43386.984,
+        "end_kwh": 43636.585,
+        "consumed_kwh": 249.6
+      },
+      {
+        "device": "Máy Trộn 2 (MIXER-525B)",
+        "start_time": "12/13/2026 12:00:00 AM",
+        "end_time": "12/20/2026 12:00:00 AM",
+        "start_kwh": 33755.251,
+        "end_kwh": 33887.85,
+        "consumed_kwh": 132.6
+      }
+    ]
+  },
+  {
     "report_date": "2026-12-14",
     "updated_at": "14/12/2026 09:43",
     "period": "12/6/2026 12:00:00 AM -> 12/13/2026 12:00:00 AM",
