@@ -1,12 +1,12 @@
 {
   "line": "LINE_B",
   "ok": 1102,
-  "ng": 517,
-  "cycle_time": "1374 ms",
+  "ng": 518,
+  "cycle_time": "1344 ms",
   "result_l1": "",
   "result_l2": "",
   "result_l3": "",
-  "updated_at": "2026-12-24 13:31:10",
+  "updated_at": "2026-12-24 13:31:23",
   "total_ok_raw": 6059,
-  "total_ng_raw": 881
+  "total_ng_raw": 882
 }
