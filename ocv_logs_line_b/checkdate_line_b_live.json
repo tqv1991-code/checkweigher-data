@@ -1,12 +1,12 @@
 {
   "line": "LINE_B",
-  "ok": 1832,
+  "ok": 1833,
   "ng": 25,
-  "cycle_time": "1827 ms",
-  "result_l1": "GDLOT0002007550BAO230",
+  "cycle_time": "1835 ms",
+  "result_l1": "GDLOT0002007550BAO231",
   "result_l2": "LINEBNSX/MFD25/12/2613:25",
   "result_l3": "",
-  "updated_at": "2026-12-25 13:32:32",
-  "total_ok_raw": 8424,
+  "updated_at": "2026-12-25 13:32:42",
+  "total_ok_raw": 8425,
   "total_ng_raw": 1352
 }
