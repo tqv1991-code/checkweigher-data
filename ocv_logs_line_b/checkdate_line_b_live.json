@@ -1,12 +1,12 @@
 {
   "line": "LINE_B",
   "ok": 522,
-  "ng": 4,
-  "cycle_time": "1702 ms",
-  "result_l1": "8EG0NN011",
-  "result_l2": "0:NN040N0NE8:13",
+  "ng": 5,
+  "cycle_time": "1849 ms",
+  "result_l1": "1GN:",
+  "result_l2": "7NN06NNN99NGN0",
   "result_l3": "",
-  "updated_at": "2026-12-26 08:53:31",
+  "updated_at": "2026-12-26 08:53:42",
   "total_ok_raw": 10109,
-  "total_ng_raw": 1367
+  "total_ng_raw": 1368
 }
