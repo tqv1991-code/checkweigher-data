@@ -1,12 +1,12 @@
 {
   "line": "LINE_B",
   "ok": 522,
-  "ng": 2,
-  "cycle_time": "1734 ms",
-  "result_l1": "8ENN0:01114N0480NON8B8:1O33",
-  "result_l2": "NEBN0SX/MFD2B/12/2608:44",
+  "ng": 3,
+  "cycle_time": "1765 ms",
+  "result_l1": "8BG40NN00151",
+  "result_l2": ":4N0480N0N8E8:1O3",
   "result_l3": "",
-  "updated_at": "2026-12-26 08:51:47",
+  "updated_at": "2026-12-26 08:51:59",
   "total_ok_raw": 10109,
-  "total_ng_raw": 1365
+  "total_ng_raw": 1366
 }
