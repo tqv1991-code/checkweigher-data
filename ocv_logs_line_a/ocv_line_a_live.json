@@ -1,12 +1,12 @@
 {
   "line": "LINE_A",
   "ok": 170,
-  "ng": 2,
-  "cycle_time": "1546 ms",
-  "result_l1": "GNDSXL/IMNFEDA30B/A1O2/286007:06",
-  "result_l2": ",",
+  "ng": 3,
+  "cycle_time": "1327 ms",
+  "result_l1": "",
+  "result_l2": "",
   "result_l3": "",
-  "updated_at": "2026-12-30 07:12:08",
+  "updated_at": "2026-12-30 07:17:28",
   "total_ok_raw": 16242,
-  "total_ng_raw": 519
+  "total_ng_raw": 520
 }
